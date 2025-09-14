@@ -1,20 +1,20 @@
 #ifndef BLACKJACK_HPP
 #define BLACKJACK_HPP
-
 #include "lista_estatica.hpp"
 #include "lista_encadeada.hpp"
 #include <string>
+using namespace std;
 
 // estrutura de uma carta do baralho
 struct carta {
-    std::string valor; // valor da carta (ás, rei, etc)
-    std::string naipe; // naipe da carta
+    string valor; // valor da carta (ás, rei, etc)
+    string naipe; // naipe da carta
     int pontos; // quantos pontos vale
 };
 
 // estrutura de um jogador
 struct jogador {
-    std::string nome; // nome do jogador
+    string nome; // nome do jogador
     lista_encadeada<carta> mao; // cartas na mão
     int pontos; // pontuação total
     bool ativo; // se ainda tá no jogo
@@ -44,7 +44,7 @@ void inicializar_jogo(mesa &mesa, std::string nome_jogador);
 void dar_cartas_iniciais(mesa &mesa);
 void jogador_comprar(mesa &mesa);
 void dealer_jogar(mesa &mesa);
-std::string determinar_vencedor(mesa mesa);
+string determinar_vencedor(mesa mesa);
 void mostrar_log(mesa mesa);
 
 // funções de interface
